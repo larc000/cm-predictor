@@ -89,7 +89,10 @@ set
   date_time = excluded.date_time,
   team_a = excluded.team_a,
   team_b = excluded.team_b,
-  status = excluded.status,
+  status = case
+    when public.matches.status in ('closed', 'final') then public.matches.status
+    else excluded.status
+  end,
   stage = excluded.stage;
 
 -- Audit helpers:

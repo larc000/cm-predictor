@@ -13,6 +13,10 @@ begin
     and trim(team_b) <> ''
     and upper(trim(team_a)) <> 'TBD'
     and upper(trim(team_b)) <> 'TBD'
+    and upper(trim(team_a)) not like 'WINNER M%'
+    and upper(trim(team_b)) not like 'WINNER M%'
+    and upper(trim(team_a)) not like 'LOSER M%'
+    and upper(trim(team_b)) not like 'LOSER M%'
     and date_time > (now() + interval '1 hour');
 end;
 $$;

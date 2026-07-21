@@ -8,7 +8,6 @@ begin
   update public.matches
   set status = 'closed'
   where status = 'open'
-    and date_time > now()
     and date_time <= (now() + interval '1 hour');
 
 end;
